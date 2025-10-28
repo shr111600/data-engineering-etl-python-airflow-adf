@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
+*.pyc
+*.pyo
+.pytest_cache/
+.airflow/
+local.db
+.env
+data/*.parquet
+data/*.csv
+

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "name": "pipeline_etl",
+  "properties": {
+    "activities": [
+      {
+        "name": "RunPythonETL",
+        "type": "AzureFunctionActivity",
+        "typeProperties": {
+          "functionName": "runEtl",
+          "method": "POST",
+          "body": {
+            "input_path": "@{pipeline().parameters.input_path}",
+            "table_name": "@{pipeline().parameters.table_name}"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "AzureFunction_linkedService",
+          "type": "LinkedServiceReference"
+        }
+      }
+    ],
+    "parameters": {
+      "input_path": {
+        "type": "String",
+        "defaultValue": "https://raw.githubusercontent.com/datablist/sample-csv-files/main/files/organizations/organizations-100.csv"
+      },
+      "table_name": {
+        "type": "String",
+        "defaultValue": "taxi_trips"
+      }
+    }
+  },
+  "type": "Microsoft.DataFactory/factories/pipelines"
+}
+
+
